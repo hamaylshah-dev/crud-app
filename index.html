@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css".css">
+  <title>deepCRUD · to-do · dark mode + color</title>
+</head>
+<body class="dark"> 
+  <div class="app-container">
+    <div class="header-row">
+      <h1>do·crud</h1>
+      <div class="theme-options">
+        <div class="color-picker-wrapper">
+          <input type="color" id="accentColor" value="#60a5fa" title="pick accent color">
+        </div>
+        <button class="icon-btn" id="darkModeToggle" title="toggle dark/light">🌓</button>
+      </div>
+    </div>
+
+    
+    <div class="create-section">
+      <input type="text" id="taskInput" placeholder="write a task ..." autocomplete="off">
+      <button id="addBtn">+</button>
+    </div>
+
+    
+    <div class="stats">
+      <span>📋 tasks</span>
+      <span id="taskCounter">0</span>
+    </div>
+
+    
+    <ul class="todo-list" id="todoListContainer">
+      
+    </ul>
+
+    
+  </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

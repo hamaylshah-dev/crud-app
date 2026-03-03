@@ -1,0 +1,319 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      transition: background-color 0.2s ease, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    /* light default (will be overwritten by dark mode class) */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --border-subtle: #e2e8f0;
+      --accent: #3b82f6;
+      --accent-soft: #dbeafe;
+      --task-bg: #f9fafc;
+      --task-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,20,50,0.05);
+      --input-bg: #ffffff;
+      --btn-secondary: #f1f5f9;
+      --btn-secondary-hover: #e2e8f0;
+      --btn-text: #1e293b;
+      --placeholder: #94a3b8;
+      --scroll-thumb: #cbd5e1;
+    }
+
+    body.dark {
+      --bg-page: #0b1120;
+      --bg-card: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --border-subtle: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #1e2f47;
+      --task-bg: #0f172a;
+      --task-shadow: 0 10px 20px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.4);
+      --input-bg: #0f172a;
+      --btn-secondary: #2d3a4f;
+      --btn-secondary-hover: #3b4b64;
+      --btn-text: #e2e8f0;
+      --placeholder: #64748b;
+      --scroll-thumb: #475569;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 650px;
+      background: var(--bg-card);
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -8px rgba(0,0,0,0.3), 0 5px 12px rgba(0,0,0,0.15);
+      padding: 28px 26px;
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(2px);
+    }
+
+    /* header with theme toggles */
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, var(--accent), #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0;
+    }
+
+    .theme-options {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: var(--btn-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--btn-text);
+      width: 42px;
+      height: 42px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--btn-secondary-hover);
+      transform: scale(1.02);
+      border-color: var(--accent);
+    }
+
+    /* color picker (custom round) */
+    .color-picker-wrapper {
+      position: relative;
+    }
+    #accentColor {
+      width: 42px;
+      height: 42px;
+      border-radius: 24px;
+      border: 2px solid var(--border-subtle);
+      background: var(--btn-secondary);
+      padding: 3px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    #accentColor::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    #accentColor::-webkit-color-swatch {
+      border: none;
+      border-radius: 24px;
+    }
+
+    /* add task */
+    .create-section {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    #taskInput {
+      flex: 1;
+      padding: 16px 20px;
+      border: 2px solid var(--border-subtle);
+      border-radius: 40px;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 1rem;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    #taskInput:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    #taskInput::placeholder {
+      color: var(--placeholder);
+      font-weight: 400;
+    }
+    #addBtn {
+      background: var(--accent);
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1.6rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(59,130,246,0.3);
+      transition: 0.15s;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    #addBtn:hover {
+      background: var(--accent);
+      filter: brightness(1.1);
+      transform: scale(1.02) rotate(2deg);
+    }
+
+    /* task stats */
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 0 8px;
+    }
+    #taskCounter {
+      background: var(--accent-soft);
+      padding: 5px 14px;
+      border-radius: 30px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* task list */
+    .todo-list {
+      list-style: none;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+    .todo-list li {
+      background: var(--task-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 60px;
+      padding: 6px 6px 6px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--task-shadow);
+      transition: all 0.15s;
+    }
+    .todo-list li:hover {
+      border-color: var(--accent);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* custom checkbox */
+    .task-check {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border-subtle);
+      border-radius: 30px;
+      background: var(--input-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .task-check:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+      background-size: 14px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .task-text {
+      flex: 1;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      font-weight: 480;
+      word-break: break-word;
+      padding: 12px 4px;
+    }
+    .completed-task .task-text {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+      opacity: 0.7;
+    }
+
+    /* action buttons */
+    .task-actions {
+      display: flex;
+      gap: 4px;
+      margin-right: 4px;
+    }
+    .edit-btn, .delete-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.3rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: 0.15s;
+    }
+    .edit-btn:hover {
+      background: var(--btn-secondary);
+      color: #3b82f6;
+    }
+    .delete-btn:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    body.dark .delete-btn:hover {
+      background: #4b2e2e;
+      color: #fca5a5;
+    }
+
+    /* empty state */
+    .empty-message {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+      font-style: italic;
+      border: 2px dashed var(--border-subtle);
+      border-radius: 60px;
+      margin-top: 12px;
+    }
+
+    /* scrollbar */
+    .todo-list::-webkit-scrollbar {
+      width: 8px;
+    }
+    .todo-list::-webkit-scrollbar-track {
+      background: var(--btn-secondary);
+      border-radius: 12px;
+    }
+    .todo-list::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 12px;
+    }
